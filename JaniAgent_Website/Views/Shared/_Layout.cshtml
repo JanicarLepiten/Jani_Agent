@@ -3,19 +3,23 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - JaniAgent_Website</title>
+    <title>@ViewData["Title"] - Janicar Realty</title>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/JaniAgent_Website.styles.css" asp-append-version="true" />
 </head>
+
 <body>
+
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <nav class="navbar navbar-expand-lg">
+
             <div class="container">
 
-                <!-- Logo / Brand -->
-                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
-                    Janicar Realty
+                <!-- Logo -->
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    Logo
                 </a>
 
                 <!-- Mobile Toggle -->
@@ -27,8 +31,10 @@
                 </button>
 
                 <!-- Navigation -->
-                <div class="collapse navbar-collapse" id="navbarMenu">
-                    <ul class="navbar-nav ms-auto">
+                <div class="collapse navbar-collapse justify-content-center"
+                     id="navbarMenu">
+
+                    <ul class="navbar-nav">
 
                         <li class="nav-item">
                             <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")"
@@ -39,7 +45,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")"
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Property" ? "active" : "")"
                                asp-controller="Property"
                                asp-action="Index">
                                 Properties
@@ -47,7 +53,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")"
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Agent" ? "active" : "")"
                                asp-controller="Agent"
                                asp-action="Index">
                                 Agent
@@ -55,25 +61,25 @@
                         </li>
 
                     </ul>
+
                 </div>
 
             </div>
+
         </nav>
     </header>
 
     <main>
         @RenderBody()
-    </main>
-    
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - JaniAgent_Website - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+
+    </main>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>
